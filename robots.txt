@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /content/
+Disallow: /scripts/
+Sitemap: https://angaestudiocriativo.netlify.app/sitemap.xml

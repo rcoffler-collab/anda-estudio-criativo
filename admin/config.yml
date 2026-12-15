@@ -30,6 +30,7 @@ collections:
             summary: "{{fields.title}} — {{fields.category}}"
             fields:
               - {label: "Título", name: "title", widget: "string"}
+              - {label: "Identificador do projeto", name: "slug", widget: "string", hint: "Use letras minúsculas, números e hífens. Ex.: revista-institucional"}
               - label: "Categoria"
                 name: "category"
                 widget: "select"
@@ -38,6 +39,7 @@ collections:
                   - {label: "Identidade visual", value: "identidade"}
                   - {label: "Materiais gráficos", value: "grafico"}
                   - {label: "Digital / Websites", value: "digital"}
+                  - {label: "Apresentações", value: "apresentacoes"}
               - {label: "Descrição curta", name: "description", widget: "string", required: false}
               - label: "Tipo de apresentação"
                 name: "presentation"
@@ -50,3 +52,5 @@ collections:
               - {label: "PDF para PageFlip (revistas e livros)", name: "pdf", widget: "file", required: false, media_folder: "/assets/uploads/publicacoes", public_folder: "/assets/uploads/publicacoes", allow_multiple: false}
               - {label: "Texto alternativo da imagem", name: "alt", widget: "string", required: false}
               - {label: "Destaque na página inicial", name: "featured", widget: "boolean", default: false, required: false}
+              - {label: "Link da publicação (opcional)", name: "sourceUrl", widget: "string", required: false}
+              - {label: "Imagens adicionais", name: "gallery", widget: "list", required: false, field: {label: "Imagem", name: "image", widget: "image"}}

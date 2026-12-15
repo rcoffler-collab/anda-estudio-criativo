@@ -1,50 +1,85 @@
-document.querySelectorAll('[data-menu-toggle]').forEach(btn=>btn.addEventListener('click',()=>{const nav=document.querySelector('.nav');if(!nav)return;nav.classList.toggle('menu-open');btn.setAttribute('aria-expanded',nav.classList.contains('menu-open')?'true':'false')}));
-document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const f=btn.dataset.filter;document.querySelectorAll('[data-category]').forEach(card=>card.hidden=!(f==='all'||card.dataset.category.split(' ').includes(f)))}));
-const fileInput=document.querySelector('#attachments');const fileNames=document.querySelector('[data-file-names]');if(fileInput&&fileNames){fileInput.addEventListener('change',()=>{const files=[...fileInput.files];fileNames.textContent=files.length?files.map(f=>`${f.name} (${(f.size/1024/1024).toFixed(2)} MB)`).join(' · '):'Nenhum arquivo selecionado.'})}
-const form=document.querySelector('[data-contact-form]');if(form){form.addEventListener('submit',e=>{const phone=form.querySelector('[name="phone"]');if(phone&&!phone.value.trim()){phone.setCustomValidity('Informe um telefone ou WhatsApp para retorno.')}else if(phone){phone.setCustomValidity('')} });}
+document.querySelectorAll('[data-menu-toggle]').forEach(button => {
+  button.addEventListener('click', () => {
+    const nav = document.querySelector('.nav');
+    const open = nav.classList.toggle('menu-open');
+    button.setAttribute('aria-expanded', String(open));
+  });
+});
 
-(async function loadPortfolio(){
-  const grid = document.querySelector('[data-portfolio-grid]');
+const grid = document.querySelector('[data-portfolio-grid]');
+const projectData = document.querySelector('#portfolio-data');
+const projects = projectData ? JSON.parse(projectData.textContent) : [];
+function applyFilter(category) {
   if (!grid) return;
-  const labels = {editorial:'Design editorial', identidade:'Identidade visual', grafico:'Materiais gráficos', digital:'Digital / Websites'};
-  try {
-    const response = await fetch('/content/portfolio.json', {cache:'no-store'});
-    if (!response.ok) throw new Error('Não foi possível carregar o portfólio');
-    const data = await response.json();
-    const projects = Array.isArray(data.projects) ? data.projects : [];
-    if (!projects.length) { grid.innerHTML = '<p>Estamos preparando novos projetos para mostrar. Em breve, novidades por aqui.</p>'; return; }
-    grid.innerHTML = projects.map((project,index) => {
-      const category = String(project.category || 'grafico').replace(/[^a-z]/g, '');
-      const presentation = project.presentation === 'pageflip' && project.pdf ? 'pageflip' : 'mockup';
-      const title = String(project.title || 'Projeto Angá');
-      const image = String(project.image || '');
-      const alt = String(project.alt || title);
-      return `<article class="project ${presentation==='pageflip'?'is-pageflip':''}" data-category="${category}"><div class="project-image" ${presentation==='pageflip'?'role="button" tabindex="0" data-open-flip="'+index+'"':''}><img src="${image.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" alt="${alt.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" loading="lazy"></div><div class="project-info"><div><h2></h2><p></p></div><span class="project-tag">${labels[category] || 'Projeto'} ↗</span></div></article>`;
-    }).join('');
-    [...grid.querySelectorAll('.project')].forEach((card,index) => { card.querySelector('h2').textContent = projects[index].title || 'Projeto Angá'; card.querySelector('p').textContent = projects[index].description || labels[projects[index].category] || 'Projeto criativo'; });
-    document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const filter=btn.dataset.filter;grid.querySelectorAll('[data-category]').forEach(card=>card.hidden=!(filter==='all'||card.dataset.category===filter));}));
+  let shown = 0;
+  grid.querySelectorAll('[data-category]').forEach(card => {
+    card.hidden = category !== 'all' && card.dataset.category !== category;
+    if (!card.hidden) shown++;
+  });
+  document.querySelectorAll('[data-filter]').forEach(button => {
+    const selected = button.dataset.filter === category;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  const status = document.querySelector('[data-filter-status]');
+  if (status) status.textContent = `${shown} ${shown === 1 ? 'projeto' : 'projetos'}`;
+}
+document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
 
-    // Eventos delegados para continuar funcionando após o fechamento do leitor.
-    grid.addEventListener('click', e => {
-      const el = e.target.closest('[data-open-flip]');
-      if (!el || !grid.contains(el)) return;
-      e.preventDefault();
-      const project = projects[Number(el.dataset.openFlip)];
-      if (project) openFlip(project, el);
-    });
-    grid.addEventListener('keydown', e => {
-      const el = e.target.closest('[data-open-flip]');
-      if (!el || !grid.contains(el) || (e.key !== 'Enter' && e.key !== ' ')) return;
-      e.preventDefault();
-      const project = projects[Number(el.dataset.openFlip)];
-      if (project) openFlip(project, el);
-    });
-  } catch (error) {
-    console.error('Erro ao carregar portfólio:', error);
-    grid.innerHTML = '<p>Não foi possível carregar os projetos agora. Tente atualizar a página.</p>';
-  }
-})();
+grid?.addEventListener('click', event => {
+  const flipButton = event.target.closest('[data-open-flip]');
+  if (flipButton) return openFlip(projects[Number(flipButton.dataset.openFlip)], flipButton);
+  const imageButton = event.target.closest('[data-open-image]');
+  if (imageButton) openImage(projects[Number(imageButton.dataset.openImage)]);
+});
 
+const imageDialog = document.querySelector('[data-image-dialog]');
+function openImage(project) {
+  if (!imageDialog || !project) return;
+  const full = imageDialog.querySelector('[data-image-full]');
+  full.src = project.image;
+  full.alt = project.alt || project.title;
+  imageDialog.querySelector('[data-image-title]').textContent = project.title;
+  imageDialog.querySelector('[data-image-description]').textContent = project.description || '';
+  const gallery = imageDialog.querySelector('[data-image-gallery]');
+  gallery.replaceChildren();
+  const images = [project.image, ...(project.gallery || [])];
+  if (images.length > 1) images.forEach((src, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = `Imagem ${index + 1}`;
+    button.setAttribute('aria-pressed', String(index === 0));
+    button.addEventListener('click', () => {
+      full.src = src;
+      full.alt = `${project.title} — imagem ${index + 1}`;
+      gallery.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    });
+    gallery.appendChild(button);
+  });
+  imageDialog.showModal();
+}
+document.querySelector('[data-image-close]')?.addEventListener('click', () => imageDialog.close());
+imageDialog?.addEventListener('click', event => { if (event.target === imageDialog) imageDialog.close(); });
+
+const attachments = document.querySelector('#attachments');
+attachments?.addEventListener('change', () => {
+  const names = document.querySelector('[data-file-names]');
+  names.textContent = attachments.files.length ? [...attachments.files].map(file => file.name).join(' · ') : 'Nenhum arquivo selecionado.';
+});
+const serviceSelect = document.querySelector('#service');
+if (serviceSelect) {
+  const requested = new URLSearchParams(location.search).get('servico');
+  const options = {
+    'Diagramação de livros':'Diagramação de livro ou revista',
+    'Revistas e relatórios':'Relatório, catálogo ou publicação',
+    'Identidade visual':'Identidade visual / logotipo',
+    'Materiais gráficos e apresentações':'Folder ou material gráfico',
+    'Criação de sites':'Site / projeto digital'
+  };
+  if (options[requested]) serviceSelect.value = options[requested];
+}
+
+// O conteúdo do portfólio é gerado como HTML no build, inclusive sem JavaScript.
 let activeFlip = null;
 let flipSessionId = 0;
 let flipOpening = false;
@@ -78,6 +113,7 @@ async function openFlip(project, trigger = null) {
   title.textContent = project.title || 'Publicação Angá';
   loading.hidden = false;
   loading.textContent = 'Preparando as páginas…';
+  modal.querySelector('[data-flip-close] button, button[data-flip-close]')?.focus();
 
   try {
     if (!window.pdfjsLib || !window.St || !window.St.PageFlip) throw new Error('As bibliotecas do leitor não carregaram.');
@@ -126,7 +162,7 @@ async function openFlip(project, trigger = null) {
     if (session === flipSessionId) {
       console.error('Erro ao abrir PageFlip:', error);
       loading.hidden = false;
-      loading.textContent = 'Não foi possível abrir esta publicação. Verifique se o PDF está publicado e acessível.';
+      loading.textContent = 'Não foi possível carregar o leitor. Feche esta janela e use o link Abrir PDF abaixo do projeto.';
     }
   } finally {
     if (session === flipSessionId) flipOpening = false;

@@ -1,30 +1,314 @@
 {
   "projects": [
     {
-      "title": "Exemplo de projeto digital",
-      "category": "digital",
-      "description": "Substitua este exemplo por um trabalho real da Angá.",
-      "image": "/assets/designer-computador.png",
-      "alt": "Imagem ilustrativa de projeto digital — substituir por projeto real",
-      "featured": false,
-      "presentation": "mockup"
+      "slug": "a-missao",
+      "title": "A Missão",
+      "category": "editorial",
+      "description": "Projeto editorial e apresentação de capa do livro A Missão.",
+      "alt": "A Missão — projeto do portfólio da Angá",
+      "featured": true,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/a-missao.webp",
+      "width": 1440,
+      "height": 1080,
+      "sourceUrl": "https://drive.google.com/file/d/12-Y9kxD7GUAhDs_cNdNS9Z5NygtZjo03/view"
     },
     {
-      "presentation": "pageflip",
-      "featured": false,
-      "title": "Cartilha Violência Doméstica, O que fazer",
+      "slug": "relatorio-asgav-2020",
+      "title": "Relatório de Gestão ASGAV/SIPARGS 2020",
       "category": "editorial",
-      "description": "Cartilha produzida para o Ministério Público do Estado do Espírito Santo",
-      "image": "/assets/uploads/cartilha_violencia_conta_mulher_fechar_pagina_1.jpg",
-      "pdf": "/assets/uploads/publicacoes/cartilha_violencia_conta_mulher_fechar.pdf"
-    },
-    {
+      "description": "Diagramação de relatório de gestão, com organização de textos, imagens e informações institucionais.",
+      "alt": "Relatório de Gestão ASGAV/SIPARGS 2020 — projeto do portfólio da Angá",
+      "featured": true,
       "presentation": "pageflip",
-      "featured": false,
-      "title": "Relatório de Gestão Asgav/Sipargs 2020",
-      "category": "editorial",
-      "image": "/assets/uploads/relatorio_de_gestao_asgav_2020_pagina_01.jpg",
+      "image": "/assets/portfolio/relatorio-asgav-2020.webp",
+      "width": 1440,
+      "height": 1006,
       "pdf": "/assets/uploads/publicacoes/relatorio_de_gestao_asgav_20202.pdf"
+    },
+    {
+      "slug": "cartilha-violencia-domestica",
+      "title": "Violência Doméstica: o que fazer?",
+      "category": "editorial",
+      "description": "Diagramação de cartilha informativa para o Ministério Público do Estado do Espírito Santo.",
+      "alt": "Capa da cartilha Violência Doméstica: o que fazer?, do MPES",
+      "featured": false,
+      "presentation": "pageflip",
+      "pdf": "/assets/uploads/publicacoes/cartilha_violencia_conta_mulher_fechar.pdf",
+      "image": "/assets/portfolio/cartilha-violencia-domestica.webp",
+      "width": 714,
+      "height": 1012
+    },
+    {
+      "slug": "duque-bacelar",
+      "title": "Duque Bacelar",
+      "category": "editorial",
+      "description": "Projeto editorial de livro, apresentado em mockup de capa.",
+      "alt": "Duque Bacelar — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/duque-bacelar.webp",
+      "width": 1440,
+      "height": 960,
+      "sourceUrl": "https://drive.google.com/file/d/1__tcCgrrCgpMRMXMcUbGGHvIylEVvo3N/view"
+    },
+    {
+      "slug": "a-escolhida",
+      "title": "A Escolhida",
+      "category": "editorial",
+      "description": "Diagramação de miolo de livro, com organização de texto e elementos de abertura.",
+      "alt": "A Escolhida — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/a-escolhida.webp",
+      "width": 1440,
+      "height": 906,
+      "sourceUrl": "https://drive.google.com/file/d/1f4pLwh1S6hf2Eyq7vLincCmStS38x59u/view"
+    },
+    {
+      "slug": "jovens-herois-italianos",
+      "title": "Jovens Heróis Italianos",
+      "category": "editorial",
+      "description": "Diagramação de páginas de livro com textos e imagens históricas.",
+      "alt": "Jovens Heróis Italianos — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/jovens-herois-italianos.webp",
+      "width": 1440,
+      "height": 1080,
+      "sourceUrl": "https://drive.google.com/file/d/10rhM8Dn9csvKL9YgrhJBBo1LkJ40KD3r/view"
+    },
+    {
+      "slug": "lei-acesso-informacao",
+      "title": "Lei de Acesso à Informação",
+      "category": "editorial",
+      "description": "Projeto editorial da publicação A Lei de Acesso à Informação e o Impacto nas Práticas Jornalísticas.",
+      "alt": "Lei de Acesso à Informação — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/lei-acesso-informacao.webp",
+      "width": 1440,
+      "height": 1080,
+      "sourceUrl": "https://drive.google.com/file/d/1NlY8UG1qTSMRl6dtgWRaggyavwSZN8uu/view"
+    },
+    {
+      "slug": "revista-asgav",
+      "title": "Revista ASGAV",
+      "category": "editorial",
+      "description": "Diagramação de revista institucional, com organização de matérias, imagens e destaques.",
+      "alt": "Revista ASGAV — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/revista-asgav.webp",
+      "width": 1440,
+      "height": 864,
+      "sourceUrl": "https://drive.google.com/file/d/1rH0gm53Beqf6y9rkWAUs4WRNDJHzYt-1/view",
+      "sourceLabel": "Ver edição ASGAV 65/2020"
+    },
+    {
+      "slug": "revista-vocacao",
+      "title": "Revista Vocação",
+      "category": "editorial",
+      "description": "Diagramação editorial de matérias e entrevistas, apresentada em duas composições de páginas.",
+      "alt": "Revista Vocação — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/revista-vocacao.webp",
+      "width": 1440,
+      "height": 1035,
+      "gallery": [
+        "/assets/portfolio/revista-vocacao-2.webp"
+      ]
+    },
+    {
+      "slug": "argumentum",
+      "title": "Argumentum",
+      "category": "identidade",
+      "description": "Criação de identidade visual para uma publicação acadêmica.",
+      "alt": "Argumentum — projeto do portfólio da Angá",
+      "featured": true,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/argumentum.webp",
+      "width": 1440,
+      "height": 729
+    },
+    {
+      "slug": "bruno-andrade",
+      "title": "Bruno Andrade — Doces e Delícias",
+      "category": "identidade",
+      "description": "Logotipo que reúne ilustração e tipografia para uma marca de confeitaria.",
+      "alt": "Bruno Andrade — Doces e Delícias — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/bruno-andrade.webp",
+      "width": 820,
+      "height": 609
+    },
+    {
+      "slug": "distribuidora-fortunato",
+      "title": "Distribuidora Fortunato",
+      "category": "identidade",
+      "description": "Criação de logotipo para distribuidora de bebidas.",
+      "alt": "Distribuidora Fortunato — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/distribuidora-fortunato.webp",
+      "width": 1440,
+      "height": 808
+    },
+    {
+      "slug": "footprint",
+      "title": "Footprint",
+      "category": "identidade",
+      "description": "Composição de símbolo, tipografia e cores em um logotipo.",
+      "alt": "Footprint — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/footprint.webp",
+      "width": 1379,
+      "height": 691
+    },
+    {
+      "slug": "le-fete",
+      "title": "Le Fête — Buffet e Decoração",
+      "category": "identidade",
+      "description": "Logotipo para marca de buffet e decoração.",
+      "alt": "Le Fête — Buffet e Decoração — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/le-fete.webp",
+      "width": 1440,
+      "height": 1018
+    },
+    {
+      "slug": "ppgps-ufes",
+      "title": "Política Social — UFES",
+      "category": "identidade",
+      "description": "Identidade visual do Programa de Pós-Graduação em Política Social da UFES.",
+      "alt": "Política Social — UFES — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/ppgps-ufes.webp",
+      "width": 1440,
+      "height": 1018
+    },
+    {
+      "slug": "queiroz-vidal",
+      "title": "Queiroz & Vidal",
+      "category": "identidade",
+      "description": "Criação de logotipo com símbolo e composição tipográfica.",
+      "alt": "Queiroz & Vidal — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/queiroz-vidal.webp",
+      "width": 410,
+      "height": 234
+    },
+    {
+      "slug": "rochas",
+      "title": "Rochas — Gestão e Serviços",
+      "category": "identidade",
+      "description": "Logotipo para marca de gestão e serviços.",
+      "alt": "Rochas — Gestão e Serviços — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/rochas.webp",
+      "width": 1240,
+      "height": 610
+    },
+    {
+      "slug": "vixcon",
+      "title": "Vixcon Contabilidade",
+      "category": "identidade",
+      "description": "Criação de logotipo para empresa de contabilidade.",
+      "alt": "Vixcon Contabilidade — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/vixcon.webp",
+      "width": 1440,
+      "height": 458
+    },
+    {
+      "slug": "folder-aaccd",
+      "title": "Folder AACCD",
+      "category": "grafico",
+      "description": "Diagramação de folder institucional com textos e fotografias.",
+      "alt": "Folder AACCD — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/folder-aaccd.webp",
+      "width": 873,
+      "height": 1200,
+      "sourceUrl": "https://drive.google.com/file/d/1p_UzStyUdrM0mykimtnt6BMm0eki2omH/view",
+      "gallery": [
+        "/assets/portfolio/folder-aaccd-2.webp"
+      ]
+    },
+    {
+      "slug": "folder-ceturb",
+      "title": "Planejamento Estratégico — Ceturb-GV",
+      "category": "grafico",
+      "description": "Organização visual de planejamento estratégico em folder com múltiplas dobras.",
+      "alt": "Planejamento Estratégico — Ceturb-GV — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/folder-ceturb.webp",
+      "width": 1440,
+      "height": 491,
+      "sourceUrl": "https://drive.google.com/file/d/1XxtMVnZ_9x_nc8FoeN4kgBQyqTr7VP-L/view",
+      "gallery": [
+        "/assets/portfolio/folder-ceturb-2.webp"
+      ]
+    },
+    {
+      "slug": "folder-radio-viva",
+      "title": "Folder Rádio Viva FM",
+      "category": "grafico",
+      "description": "Material de apresentação institucional da emissora, com textos, imagens e informações de programação.",
+      "alt": "Folder Rádio Viva FM — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/folder-radio-viva.webp",
+      "width": 1432,
+      "height": 1012,
+      "sourceUrl": "https://drive.google.com/file/d/1CuZCNf5cvJgqxOwcHGieAKdDg9HZXYjx/view",
+      "gallery": [
+        "/assets/portfolio/folder-radio-viva-2.webp"
+      ]
+    },
+    {
+      "slug": "apresentacao-cenpes",
+      "title": "Apresentação de pesquisa — UFES / CENPES",
+      "category": "apresentacoes",
+      "description": "Organização visual de slides de pesquisa sobre combustíveis marítimos e biocombustíveis.",
+      "alt": "Apresentação de pesquisa — UFES / CENPES — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/apresentacao-cenpes.webp",
+      "width": 1440,
+      "height": 810,
+      "sourceUrl": "https://drive.google.com/file/d/1qjSfifv74j9eigT65pim3U5V0sKbvd9l/view",
+      "gallery": [
+        "/assets/portfolio/apresentacao-cenpes-4.webp",
+        "/assets/portfolio/apresentacao-cenpes-9.webp"
+      ]
+    },
+    {
+      "slug": "apresentacao-labtel",
+      "title": "Apresentação LabTel — UFES",
+      "category": "apresentacoes",
+      "description": "Diagramação de apresentação do Laboratório de Telecomunicações da UFES para workshop.",
+      "alt": "Apresentação LabTel — UFES — projeto do portfólio da Angá",
+      "featured": false,
+      "presentation": "mockup",
+      "image": "/assets/portfolio/apresentacao-labtel.webp",
+      "width": 1224,
+      "height": 689,
+      "sourceUrl": "https://drive.google.com/file/d/1-JAT91-yddTwPX_hJKe3h3Wo_Wi6V4_a/view",
+      "gallery": [
+        "/assets/portfolio/apresentacao-labtel-4.webp",
+        "/assets/portfolio/apresentacao-labtel-9.webp"
+      ]
     }
   ]
 }

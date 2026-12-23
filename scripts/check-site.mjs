@@ -55,7 +55,7 @@ for(const p of projects.filter(p=>p.presentation==='pdf')){
 const sitemap=await readFile(path.join(root,'sitemap.xml'),'utf8');
 const locations=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(locations).size,locations.length);
-assert.equal(locations.length,4+services.length);
+assert.equal(locations.length,5+services.length);
 for(const location of locations){
   const route=new URL(location).pathname;
   const html=await readFile(path.join(root,route==='/'?'index.html':route.slice(1)+'.html'),'utf8');
@@ -67,3 +67,4 @@ assert(contact.includes('data-netlify="true"')&&contact.includes('name="form-nam
 assert((await readFile(path.join(root,'admin/config.yml'),'utf8')).includes('file: "content/portfolio.json"'));
 assert((await readFile(path.join(root,'netlify.toml'),'utf8')).includes('command = "node scripts/build-site.mjs"'));
 console.log(`Verificados: ${locations.length} URLs no sitemap, ${projects.length} projetos, metadados, dados estruturados, arquivos e links internos.`);
+

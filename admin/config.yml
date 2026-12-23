@@ -35,6 +35,10 @@ collections:
                 name: "category"
                 widget: "select"
                 options:
+                  - {label: "Livros e cartilhas", value: "livros"}
+                  - {label: "Revistas", value: "revistas"}
+                  - {label: "Informativos", value: "informativos"}
+                  - {label: "Relatórios", value: "relatorios"}
                   - {label: "Design editorial", value: "editorial"}
                   - {label: "Identidade visual", value: "identidade"}
                   - {label: "Materiais gráficos", value: "grafico"}
@@ -45,11 +49,12 @@ collections:
                 name: "presentation"
                 widget: "select"
                 options:
+                  - {label: "PDF completo (abrir em nova aba)", value: "pdf"}
                   - {label: "Mockup estático", value: "mockup"}
                   - {label: "Revista / livro com PageFlip", value: "pageflip"}
                 default: "mockup"
               - {label: "Imagem / mockup ou capa", name: "image", widget: "image"}
-              - {label: "PDF para PageFlip (revistas e livros)", name: "pdf", widget: "file", required: false, media_folder: "/assets/uploads/publicacoes", public_folder: "/assets/uploads/publicacoes", allow_multiple: false}
+              - {label: "Arquivo PDF completo", name: "pdf", widget: "file", required: false, hint: "Escolha o tipo PDF completo ou PageFlip para disponibilizar a publicação.", media_folder: "/assets/uploads/publicacoes", public_folder: "/assets/uploads/publicacoes", allow_multiple: false}
               - {label: "Texto alternativo da imagem", name: "alt", widget: "string", required: false}
               - {label: "Destaque na página inicial", name: "featured", widget: "boolean", default: false, required: false}
               - {label: "Link da publicação (opcional)", name: "sourceUrl", widget: "string", required: false}

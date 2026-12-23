@@ -10,10 +10,14 @@ const services=JSON.parse(await readFile(path.join(root,'content/services.json')
 const titles=new Set();
 const descriptions=new Set();
 const slugs=new Set();
+const categories=new Set(['livros','revistas','informativos','relatorios','apresentacoes','identidade','grafico','digital','editorial']);
 for(const p of projects){
   assert.match(p.slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   assert(!slugs.has(p.slug),'Identificador repetido: '+p.slug);slugs.add(p.slug);
   assert(p.title && p.description && p.image && p.alt,'Projeto incompleto: '+p.slug);
+  assert(categories.has(p.category),'Categoria desconhecida: '+p.slug);
+  assert(['mockup','pageflip','pdf'].includes(p.presentation),'Tipo de apresentação desconhecido: '+p.slug);
+  if(['pdf','pageflip'].includes(p.presentation))assert(p.pdf?.endsWith('.pdf'),'PDF ausente: '+p.slug);
   assert(!/exemplo|substitua/i.test(p.title+' '+p.description),'Projeto de exemplo publicado');
   for(const asset of [p.image,p.pdf,...(p.gallery||[])].filter(Boolean)){
     assert(asset.startsWith('/assets/'),'Arquivo fora da pasta de imagens/publicações');
@@ -42,6 +46,12 @@ for(const file of files){
 const portfolio=await readFile(path.join(root,'portfolio.html'),'utf8');
 assert.equal((portfolio.match(/<article class="project /g)||[]).length,projects.length,'Galeria deve estar em HTML, sem depender de JavaScript');
 for(const p of projects)assert(portfolio.includes('id="projeto-'+p.slug+'"'));
+for(const category of new Set(projects.map(p=>p.category)))assert(portfolio.includes('data-filter="'+category+'"'),'Categoria sem filtro: '+category);
+for(const p of projects.filter(p=>p.presentation==='pdf')){
+  const card=portfolio.split('id="projeto-'+p.slug+'"')[1]?.split('</article>')[0];
+  assert(card.includes('href="'+p.pdf+'"'),'PDF sem link: '+p.slug);
+  assert(!card.includes('data-open-flip'),'PDF direto não deve carregar PageFlip: '+p.slug);
+}
 const sitemap=await readFile(path.join(root,'sitemap.xml'),'utf8');
 const locations=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(locations).size,locations.length);

@@ -7,7 +7,7 @@ const base = 'https://angaestudiocriativo.netlify.app';
 const services = JSON.parse(await readFile(path.join(root, 'content/services.json'), 'utf8'));
 const {projects} = JSON.parse(await readFile(path.join(root, 'content/portfolio.json'), 'utf8'));
 const contactForm = await readFile(path.join(root, 'content/contact-form.html'), 'utf8');
-const labels = {editorial:'Design editorial', identidade:'Identidade visual', grafico:'Materiais gráficos', apresentacoes:'Apresentações', digital:'Sites e digital'};
+const labels = {livros:'Livros e cartilhas', revistas:'Revistas', informativos:'Informativos', relatorios:'Relatórios', apresentacoes:'Apresentações', identidade:'Identidade visual', grafico:'Materiais gráficos', digital:'Sites e digital', editorial:'Design editorial'};
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const url = route => base + route;
@@ -40,7 +40,11 @@ function serviceCards() {
 
 function projectCard(p, index) {
   const flip=p.presentation==='pageflip' && p.pdf;
-  return `<article class="project ${flip?'is-pageflip':''}" data-category="${esc(p.category)}" id="projeto-${esc(p.slug)}"><button class="project-image" type="button" ${flip?`data-open-flip="${index}"`:`data-open-image="${index}"`} aria-label="${flip?'Folhear':'Ampliar'} ${esc(p.title)}">${image(p)}<span class="project-image-action">${flip?'Folhear publicação':'Ampliar projeto'} ↗</span></button><div class="project-info"><div><h2>${esc(p.title)}</h2><p>${esc(p.description)}</p></div><span class="project-tag">${esc(labels[p.category] || 'Projeto')}</span>${p.sourceUrl?`<a class="text-link project-source" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">${esc(p.sourceLabel || 'Ver publicação')} ↗</a>`:''}${flip?`<a class="text-link project-source" href="${esc(p.pdf)}" target="_blank" rel="noopener">Abrir PDF ↗</a>`:''}</div></article>`;
+  const directPdf=p.presentation==='pdf' && p.pdf;
+  const preview=directPdf
+    ? `<a class="project-image" href="${esc(p.pdf)}" target="_blank" rel="noopener" aria-label="Abrir PDF de ${esc(p.title)} (nova aba)">${image(p)}<span class="project-image-action">Abrir PDF ↗</span></a>`
+    : `<button class="project-image" type="button" ${flip?`data-open-flip="${index}"`:`data-open-image="${index}"`} aria-label="${flip?'Folhear':'Ampliar'} ${esc(p.title)}">${image(p)}<span class="project-image-action">${flip?'Folhear publicação':'Ampliar projeto'} ↗</span></button>`;
+  return `<article class="project ${flip?'is-pageflip':''}" data-category="${esc(p.category)}" id="projeto-${esc(p.slug)}">${preview}<div class="project-info"><div><h2>${esc(p.title)}</h2><p>${esc(p.description)}</p></div><span class="project-tag">${esc(labels[p.category] || 'Projeto')}</span>${p.pdfPages?`<p class="project-file-info">PDF · ${p.pdfPages} páginas${p.pdfSize?` · ${esc(p.pdfSize)}`:''}</p>`:''}${p.sourceUrl?`<a class="text-link project-source" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">${esc(p.sourceLabel || 'Ver publicação')} ↗</a>`:''}${p.pdf?`<a class="text-link project-source" href="${esc(p.pdf)}" target="_blank" rel="noopener" aria-label="Abrir PDF de ${esc(p.title)} (nova aba)">Abrir PDF ↗</a>`:''}</div></article>`;
 }
 
 const heroProject = projects.find(p=>p.slug==='a-missao') || projects[0];

@@ -22,3 +22,6 @@
 /* Publicações organizadas por categoria, com acesso ao PDF completo. */
 .portfolio-tools{align-items:flex-start;flex-direction:column;gap:14px}
 .project-info .project-file-info{margin-top:10px;font-size:12px;color:var(--muted)}
+
+
+.cookie-notice{position:fixed;z-index:1000;bottom:18px;left:18px;max-width:440px;width:calc(100% - 36px);background:#fff;color:#212121;padding:20px;border:1px solid #ddd;box-shadow:0 6px 30px #0002;border-radius:8px;font-size:14px}.cookie-notice p{margin:0 0 14px}.cookie-notice a{text-decoration:underline}.cookie-notice>div{display:flex;gap:12px}.cookie-notice button,.footer-bottom button{font:inherit;cursor:pointer}.cookie-notice button{padding:10px 16px;background:#fff;color:#302679;border:1px solid #302679;border-radius:4px}.cookie-notice [data-accept]{background:#302679;color:#fff}.footer-bottom button{background:none;border:0;color:inherit;padding:0;text-decoration:underline}
